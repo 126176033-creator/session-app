@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session</title>
+</head>
+<body>
+
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Enter name" />
+  <button onclick="login()">Login</button>
+
+  <button onclick="checkSession()">Check Session</button>
+  <button onclick="logout()">Logout</button>
+
+  <p id="result"></p>
+
+<script>
+function login() {
+  fetch('http://localhost:8080/login', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: document.getElementById('username').value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log(data);
+    document.getElementById('result').innerText = data.message;
+  })
+  .catch(err => console.error(err));
+}
+
+function checkSession() {
+  fetch('http://localhost:8080/session', {
+    credentials: 'include'
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('result').innerText =
+      data.loggedIn ? `Logged in as ${data.user}` : 'No session';
+  });
+}
+
+function logout() {
+  fetch('http://localhost:8080/logout', {
+    method: 'POST',
+    credentials: 'include'
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log(data);
+    document.getElementById('result').innerText = data.message;
+  })
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
